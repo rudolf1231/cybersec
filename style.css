@@ -1,0 +1,217 @@
+/* Общие настройки */
+* { 
+    box-sizing: border-box; 
+    color: #00ff00 !important; 
+}
+
+body, html {
+    margin: 0; padding: 0;
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background-color: #000;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* Фон с сеткой */
+.terminal-container {
+    position: relative;
+    width: 100%; height: 100vh;
+    background:
+        radial-gradient(circle, #00ff00 1px, transparent 1px),
+        radial-gradient(circle, #00ff00 1px, transparent 1px) 10px 10px,
+        linear-gradient(90deg, rgba(0, 255, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(0, 255, 0, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+    display: flex; justify-content: center; align-items: center;
+}
+
+.terminal-container::before {
+    content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to bottom, transparent 0%, rgba(0, 255, 0, 0.03) 50%, transparent 100%);
+    background-size: 100% 4px; animation: scanline-move 2s linear infinite;
+    pointer-events: none; z-index: 1;
+}
+
+/* Индикатор прогресса */
+#progress-wrapper {
+    position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+    background: rgba(0, 255, 0, 0.1); z-index: 100;
+}
+#progress-bar {
+    width: 0%; height: 100%; background: #00ff00;
+    box-shadow: 0 0 15px #00ff00; transition: width 0.4s ease;
+}
+
+/* Основной бокс */
+section { display: none; z-index: 10; width: 95%; max-width: 600px; }
+section.active { display: block; }
+
+.content-box {
+    background: rgba(0, 15, 0, 0.95);
+    border: 1px solid #00ff00; padding: 25px; border-radius: 4px;
+    text-align: center; box-shadow: 0 0 30px rgba(0, 255, 0, 0.2);
+    max-height: 90vh; overflow-y: auto;
+}
+
+/* Список теории */
+.theory-list { margin: 15px 0; text-align: left; }
+.theory-item { background: rgba(0, 255, 0, 0.05); margin-bottom: 10px; padding: 15px; border-left: 3px solid #00ff00; }
+.tech-tag { color: #000 !important; background: #00ff00; padding: 2px 6px; font-weight: bold; }
+
+/* Варианты ответа */
+.answer-option {
+    display: block; cursor: pointer; margin: 10px 0; padding: 12px;
+    border: 1px solid rgba(0, 255, 0, 0.3); transition: 0.3s; text-align: left;
+}
+.answer-option:hover { background: rgba(0, 255, 0, 0.1); }
+.correct-fade { background: rgba(0, 255, 0, 0.3) !important; border-color: #00ff00 !important; }
+.wrong-fade { background: rgba(255, 0, 0, 0.3) !important; border-color: #ff0000 !important; }
+
+/* Кнопка */
+.uiverse-btn {
+    font-family: inherit; font-size: 15px; font-weight: bold;
+    padding: 1em 2em; background: #000; border: 1px solid #00ff00;
+    position: relative; overflow: hidden; cursor: pointer; margin-top: 15px;
+}
+.label { position: relative; z-index: 2; }
+.transition {
+    transition: 0.5s; background-color: rgba(0, 255, 0, 0.3);
+    border-radius: 9999px; width: 0; height: 0;
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+}
+.uiverse-btn:hover .transition { width: 18em; height: 18em; }
+
+/* Ранг */
+.rank-badge {
+    font-size: 24px; font-weight: bold; color: #fff !important;
+    text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+    margin: 15px 0; display: block;
+}
+
+#feedback { margin: 10px 0; height: 20px; font-size: 14px; text-transform: uppercase; }
+
+@keyframes scanline-move { 0% { background-position: 0 0; } 100% { background-position: 0 4px; } }
+/* --- ЭФФЕКТ МАТРИЦЫ --- */
+
+#matrix-canvas {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;      
+    opacity: 0.15;   
+    pointer-events: none; 
+}
+
+
+.terminal-container {
+    position: relative;
+    z-index: 1;
+    background: transparent !important; 
+}
+
+
+.content-box {
+    background: rgba(0, 10, 0, 0.9); 
+}
+
+/* 1. Фон Матрицы */
+#matrix-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+/* 2.чтобы видеть матрицу */
+.terminal-container {
+    background: transparent !important;
+}
+.typewriter {
+    overflow: hidden;
+    border-right: 3px solid #00ff00;
+    white-space: nowrap;
+    margin: 0;
+    letter-spacing: 2px;
+    width: 0;
+    /* Анимация проиграется 1 раз, длится 4 секунды, и замирает в финальной точке (пустоте) */
+    animation: 
+        typing 4s steps(20, end) 1 forwards, 
+        blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+    0% { width: 0; }       /* Начало: пусто */
+    30% { width: 100%; }   /* К 30% времени текст напечатан */
+    70% { width: 100%; }   /* До 70% времени текст висит (пауза для чтения) */
+    100% { width: 0; }     /* К 100% текст полностью удален */
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: #00ff00; }
+}
+
+
+/*  анимации остаются такими же */
+@keyframes typing {
+    0% { width: 0; }
+    50% { width: 100%; } /* Текст полностью напечатан и замирает на мгновение */
+    100% { width: 0; }   /* Текст стирается */
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: #00ff00; }
+}
+
+
+/* Анимация печати */
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+/* Анимация мигания курсора */
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: #00ff00; }
+}
+/* 1. Ширина всего скроллбара */
+::-webkit-scrollbar {
+    width: 8px; 
+}
+
+/* 2. Фон дорожки, по которой едет ползунок */
+::-webkit-scrollbar-track {
+    background: rgba(0, 20, 0, 0.5); /* Темно-зеленый полупрозрачный */
+    border-left: 1px solid rgba(0, 255, 0, 0.1); /* Тонкая линия сбоку */
+}
+
+/* 3. Сам ползунок (бегунок) */
+::-webkit-scrollbar-thumb {
+    background: #00ff00; /* Ярко-зеленый цвет */
+    border-radius: 4px;  /* Скругление краев */
+    box-shadow: 0 0 10px #00ff00; /* Эффект свечения */
+}
+
+/* 4. Эффект при наведении на ползунок */
+::-webkit-scrollbar-thumb:hover {
+    background: #008800; /* При наведении становится чуть темнее */
+    box-shadow: 0 0 20px #00ff00; /* Свечение усиливается */
+}
+.source-text {
+    font-size: 0.75em;
+    color: #00aa00; 
+    text-align: right;
+    margin-top: 10px;
+    font-style: italic;
+    opacity: 0.7;
+}
+#stats-section {
+    position: relative; 
+    z-index: 10;        
+}

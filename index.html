@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSec</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="matrix-canvas"></canvas>
+    <div class="terminal-container">
+        <div id="progress-wrapper" style="display: none;">
+            <div id="progress-bar">
+                <div class="progress-glow"></div>
+            </div>
+        </div>
+        <section id="home-page" class="active">
+            <div class="content-box">
+                <div class="system-meta" style="text-align: left; font-size: 10px; margin-bottom: 20px; opacity: 0.7;">
+                    <div>STATUS: SYSTEM_READY</div>
+                    <div>ENCRYPTION: AES-256</div>
+                    <div id="clock"></div>
+                </div>
+                <h1>Веб-уязвимостьи</h1>
+                <p>Изучение веб-уязвимостей. Пройдите тест, чтобы получить свой уровень в системе.</p>
+                <button class="uiverse-btn" onclick="showPage('theory-page')">
+                    <span class="transition"></span>
+                    <span class="label">Начать</span>
+                </button>
+            </div>
+        </section>
+        <section id="theory-page">
+            <div class="content-box">
+                <h2>БАЗА ДАННЫХ: МЕТОДЫ ЗАЩИТЫ</h2>
+                <div class="theory-list">
+                    <div class="theory-item">
+                        <span class="tech-tag">Фишинг</span>
+                        <p>Это вид атаки, основанный на психологии. Хакер создает копию известного сайта, чтобы вы сами отдали ему свои данные</p>
+                    </div>
+                    <div class="theory-item">
+                        <span class="tech-tag">CSRF (Cross-Site Request Forgery)</span>
+                        <p>Это тип атаки, при которой вредоносный сайт заставляет ваш браузер выполнить нежелательное действие на другом сайте, где вы в данный момент авторизованы. <b>Защита:</b> Не открывай подозрительные ссылки, Очищай Cookies.</p>
+                    </div>
+                    <div class="theory-item">
+                        <span class="tech-tag">Digital Footprint</span>
+                        <p><b>Цифровой след</b> — это все данные, которые ты оставляешь в сети (посты, лайки, IP, история поиска). Хакеры используют его для слежки и взлома через психологию. <b>Защита:</b> Настройки приватности и удаление старых аккаунтов.</p>
+                    </div>
+                    <div class="theory-item">
+                        <span class="tech-tag">SQL-инъекция</span>
+                        <p>Это попытка хакера дописать свои команды в данные. Представь, что в записке "Впусти гостя" дописали "и отдай ключи". <b>Защита:</b> Prepared Statements (строгие шаблоны).</p>
+                    </div>
+                    <div class="theory-item">
+                        <span class="tech-tag">XSS (Скриптинг)</span>
+                        <p>Внедрение ядовитого кода в комментарии. <b>Защита:</b> Экранирование — превращение кода в обычный безобидный текст.</p>
+                    </div>
+                    <div class="theory-item">
+                        <span class="tech-tag">Brute Force</span>
+                        <p>Перебор миллионов паролей роботом. <b>Защита:</b> Ограничение попыток входа и Капча.</p>
+                    </div>
+                    <div class="theory-item">
+                        <span class="tech-tag">HTTPS / SSL</span>
+                        <p>Шифрование данных. Обычный интернет — как открытка, HTTPS — как бронированный сейф, намного лучше HTTP.</p>
+                    </div>
+                    <div class="theory-item">
+                        <span class="tech-tag">2FA (Двухфакторка)</span>
+                        <p>Дополнительный код из СМС. Даже зная пароль, хакер не войдет без твоего телефона.</p>
+                    </div>
+                </div>
+                <button class="uiverse-btn" onclick="showPage('test-page')">
+                    <span class="transition"></span>
+                    <span class="label">Запустить тест</span>
+                </button>
+            </div>
+        </section>
+        <section id="test-page">
+            <div class="content-box">
+                <h2 id="question-number">ВОПРОС 1/13</h2>
+                <div id="quiz-container">
+                    </div>
+                <div id="feedback"></div>
+                
+                <button id="next-btn" class="uiverse-btn" onclick="nextQuestion()" style="display: none;">
+                    <span class="transition"></span>
+                    <span class="label">Следующий вопрос</span>
+                </button>
+                
+                <button id="finish-btn" class="uiverse-btn" onclick="calculateResults()" style="display: none;">
+                    <span class="transition"></span>
+                    <span class="label">Завершить анализ</span>
+                </button>
+            </div>
+        </section>
+        <section id="result-page">
+            <div class="content-box">
+                <h2>ИТОГОВЫЙ ОТЧЕТ</h2>
+                <div id="rank-display"></div>
+                <div id="score-display"></div>
+                <button class="uiverse-btn" onclick="location.reload()">
+                    <span class="transition"></span>
+                    <span class="label">Новая попытка</span>
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
